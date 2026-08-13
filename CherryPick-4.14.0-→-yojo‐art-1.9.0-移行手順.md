@@ -46,7 +46,7 @@ services:
 
 > 移行後に yojo-art 側へ差し替えた場合、この環境変数は不要ですが、付けていても無害です。
 
-起動確認が済んだら、旧 CherryPick の web だけを停止します。**DB・Redis は停止しないでください。**
+起動確認が済んだら、旧 CherryPick の web だけを停止します。
 
 ```bash
 docker compose stop web
