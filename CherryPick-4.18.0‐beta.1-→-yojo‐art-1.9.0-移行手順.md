@@ -108,13 +108,6 @@ docker compose logs -f web
 DONE *	[core boot]	Now listening on port 3000 on http://localhost:3000
 ```
 
-## 4. 移行後の検証
-
-- `docker compose ps` で web が `healthy` になること
-- 移行前の投稿が閲覧できること
-- 管理者でログインできること
-- サーバー名などの設定が保持されていること
-
 ## 注意点
 
 - 4.18.0-beta.1 は `note_schedule` が存在しないため、予約投稿まわりは移行先のマイグレーションで新規作成→削除されます。
