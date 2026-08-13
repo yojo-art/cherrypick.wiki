@@ -20,6 +20,7 @@ docker compose exec db pg_dump -U <POSTGRES_USER> -d <POSTGRES_DB> -Fc > backup_
 cp -a files files.bak
 cp -a .config .config.bak
 ```
+**DBディレクトリをアーカイブファイルなどでバックアップを作成しておくことも推奨します**
 
 ## 2. 移行元 CherryPick 4.14.0 を起動して動作確認
 
