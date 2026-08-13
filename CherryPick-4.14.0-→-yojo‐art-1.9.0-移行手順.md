@@ -22,17 +22,7 @@ cp -a .config .config.bak
 ```
 **DBディレクトリをアーカイブファイルなどでバックアップを作成しておくことも推奨します**
 
-## 2. 移行元 CherryPick 4.14.0 を起動して動作確認
-
-通常どおり起動し、管理者アカウントを作成、サーバー設定(インスタンス名など)を行い、任意の投稿を 1 件作成してデータを残します。
-
-```bash
-docker compose up -d
-```
-
-> 初期セットアップは `/api/admin/accounts/create` + `/api/signin-flow` で行えます。
-
-## 3. web イメージの差し替え(移行前の下準備)
+## 2. web イメージの差し替え(移行前の下準備)
 
 **移行元の 4.14.0 は、起動時に corepack の署名検証エラーで起動できない既知の問題があります。**
 
@@ -62,7 +52,7 @@ services:
 docker compose stop web
 ```
 
-## 4. yojo-art 1.9.0 への差し替えと起動
+## 3. yojo-art 1.9.0 への差し替えと起動
 
 `compose.yml` の web サービスの `image:` を差し替えます。
 
@@ -89,7 +79,7 @@ docker compose logs -f web
 82 migrations are new migrations must be executed.
 ```
 
-## 5. マイグレーションエラーの修正
+## 4. マイグレーションエラーの修正
 
 以下のエラーで失敗します(フォーク間のマイグレーション名の相違が原因)。
 
@@ -142,19 +132,13 @@ docker compose logs -f web
 DONE *	[core boot]	Now listening on port 3000 on http://localhost:3000
 ```
 
-## 6. 移行後の検証
+## 5. 移行後の検証
 
 - `docker compose ps` で web が `healthy` になること
 - 移行前の投稿が閲覧できること(`/api/notes/show` でテキスト確認)
 - 管理者でログインできること(`/api/signin-flow` で token 取得)
 - サーバー名などの設定が保持されていること(`/api/meta` の `name`)
 - 不要になった `note_schedule` テーブルがドロップ済みであること(yojo-art 側の `DropScheduleNote` マイグレーションにより削除されます)
-
-## 7. 後片付け
-
-```bash
-docker image rm noridev/cherrypick:4.14.0
-```
 
 ## 注意点
 
