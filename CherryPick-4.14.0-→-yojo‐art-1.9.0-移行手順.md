@@ -132,14 +132,6 @@ docker compose logs -f web
 DONE *	[core boot]	Now listening on port 3000 on http://localhost:3000
 ```
 
-## 5. 移行後の検証
-
-- `docker compose ps` で web が `healthy` になること
-- 移行前の投稿が閲覧できること(`/api/notes/show` でテキスト確認)
-- 管理者でログインできること(`/api/signin-flow` で token 取得)
-- サーバー名などの設定が保持されていること(`/api/meta` の `name`)
-- 不要になった `note_schedule` テーブルがドロップ済みであること(yojo-art 側の `DropScheduleNote` マイグレーションにより削除されます)
-
 ## 注意点
 
 - 予約投稿(スケジュール投稿)は yojo-art では `note_schedule` 方式から新しい方式(`scheduled-post`)に置き換わっており、旧方式のテーブルは移行時に削除されます。旧方式で予約済みの投稿がある場合、移行前に確認してください。
