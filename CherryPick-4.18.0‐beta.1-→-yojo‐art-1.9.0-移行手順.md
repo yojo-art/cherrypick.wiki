@@ -25,23 +25,7 @@ cp -a .config .config.bak
 
 **DBディレクトリをアーカイブファイルなどでバックアップを作成しておくことも推奨します**
 
-## 2. 移行元 CherryPick 4.18.0-beta.1 を起動して動作確認
-
-通常どおり起動し、管理者アカウントを作成、サーバー設定(インスタンス名など)を行い、任意の投稿を 1 件作成してデータを残します。
-
-```bash
-docker compose up -d
-```
-
-> 4.18.0-beta.1 のイメージは Node.js 22.15 ベースのため、corepack 回避策は不要です。
-
-動作確認後、**DB・Redis は停止せず** web のみ停止します。
-
-```bash
-docker compose stop web
-```
-
-## 3. yojo-art 1.9.0 への差し替えと起動
+## 2. yojo-art 1.9.0 への差し替えと起動
 
 `compose.yml` の web サービスの `image:` を差し替えます。
 
@@ -66,7 +50,7 @@ docker compose logs -f web
 30 migrations are new migrations must be executed.
 ```
 
-## 4. マイグレーションエラーの修正
+## 3. マイグレーションエラーの修正
 
 4.18.0-beta.1 では `Schedulenote`(予約投稿テーブル)のマイグレーションは**成功**します。代わりに以下の 3 件が失敗します。
 
@@ -124,18 +108,12 @@ docker compose logs -f web
 DONE *	[core boot]	Now listening on port 3000 on http://localhost:3000
 ```
 
-## 5. 移行後の検証
+## 4. 移行後の検証
 
 - `docker compose ps` で web が `healthy` になること
 - 移行前の投稿が閲覧できること
 - 管理者でログインできること
 - サーバー名などの設定が保持されていること
-
-## 6. 後片付け
-
-```bash
-docker image rm noridev/cherrypick:4.18.0-beta.1
-```
 
 ## 注意点
 
