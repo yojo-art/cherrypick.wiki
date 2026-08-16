@@ -112,3 +112,4 @@ DONE *	[core boot]	Now listening on port 3000 on http://localhost:3000
 
 - 4.18.0-beta.1 は `note_schedule` が存在しないため、予約投稿まわりは移行先のマイグレーションで新規作成→削除されます。
 - PostgreSQL 18 のまま維持してください(ここからの移行は DB 構成をそのまま流用できます)。
+- チャンネルのフォロー管理が変更されるため既存のチャンネルフォローはすべて削除されます
